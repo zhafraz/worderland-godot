@@ -1,0 +1,13 @@
+# Cache & hasil import lokal Godot 4
+.godot/
+
+# Pengaturan export & folder hasil build
+export_presets.cfg
+builds/
+export/
+
+# File sementara & sampah OS
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

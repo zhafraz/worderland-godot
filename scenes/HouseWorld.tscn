@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://cb2l1n67gqn8u"]
+
+[ext_resource type="Script" uid="uid://c4x3rg4b2k5ct" path="res://scripts/house_world.gd" id="1_world"]
+[ext_resource type="Texture2D" uid="uid://dyow5uqafvrti" path="res://assets/environment/house_floor_empty.png" id="2_floor"]
+[ext_resource type="PackedScene" uid="uid://cw8oehrccflhq" path="res://mahira.tscn" id="3_mahira"]
+[ext_resource type="PackedScene" path="res://scenes/objects/InteractiveProp.tscn" id="4_prop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_left"]
+size = Vector2(698, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_right"]
+size = Vector2(700, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_top"]
+size = Vector2(222, 117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_left"]
+size = Vector2(67, 916)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_outer_right"]
+size = Vector2(42, 919)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(1620, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left_mid"]
+size = Vector2(622, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_mid"]
+size = Vector2(623, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_v_upper"]
+size = Vector2(61, 226)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_v_mid"]
+size = Vector2(62, 264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_v_lower"]
+size = Vector2(60, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_r_upper"]
+size = Vector2(58, 226)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_r_mid"]
+size = Vector2(59, 264)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hall_r_lower"]
+size = Vector2(61, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone_kamar_tidur"]
+size = Vector2(622, 326)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone_ruang_tamu"]
+size = Vector2(623, 326)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone_dapur"]
+size = Vector2(622, 314)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone_kamar_mandi"]
+size = Vector2(623, 314)
+
+[node name="HouseWorld" type="Node2D" unique_id=1900146760]
+script = ExtResource("1_world")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1650720681]
+offset_right = 1672.0
+offset_bottom = 941.0
+mouse_filter = 2
+color = Color(0.980392, 0.952941, 0.890196, 1)
+
+[node name="FloorSprite" type="Sprite2D" parent="." unique_id=2078274033]
+texture = ExtResource("2_floor")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=809557598]
+
+[node name="TopLeftWall" type="CollisionShape2D" parent="Walls" unique_id=1143608199]
+position = Vector2(377, 77.5)
+shape = SubResource("RectangleShape2D_top_left")
+
+[node name="TopRightWall" type="CollisionShape2D" parent="Walls" unique_id=624416062]
+position = Vector2(1297, 77.5)
+shape = SubResource("RectangleShape2D_top_right")
+
+[node name="HallTopWall" type="CollisionShape2D" parent="Walls" unique_id=1459410754]
+position = Vector2(837, 73.5)
+shape = SubResource("RectangleShape2D_hall_top")
+
+[node name="LeftOuterWall" type="CollisionShape2D" parent="Walls" unique_id=1786224474]
+position = Vector2(61.5, 473)
+shape = SubResource("RectangleShape2D_outer_left")
+
+[node name="RightOuterWall" type="CollisionShape2D" parent="Walls" unique_id=531795287]
+position = Vector2(1627, 474.5)
+shape = SubResource("RectangleShape2D_outer_right")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls" unique_id=523367124]
+position = Vector2(838, 920.5)
+shape = SubResource("RectangleShape2D_bottom")
+
+[node name="LeftMidWall" type="CollisionShape2D" parent="Walls" unique_id=1297895224]
+position = Vector2(380, 528.5)
+shape = SubResource("RectangleShape2D_left_mid")
+
+[node name="RightMidWall" type="CollisionShape2D" parent="Walls" unique_id=59924860]
+position = Vector2(1294.5, 528.5)
+shape = SubResource("RectangleShape2D_right_mid")
+
+[node name="LeftHallUpper" type="CollisionShape2D" parent="Walls" unique_id=900591759]
+position = Vector2(721.5, 245)
+shape = SubResource("RectangleShape2D_hall_v_upper")
+
+[node name="LeftHallMiddle" type="CollisionShape2D" parent="Walls" unique_id=7301304]
+position = Vector2(722, 570)
+shape = SubResource("RectangleShape2D_hall_v_mid")
+
+[node name="LeftHallLower" type="CollisionShape2D" parent="Walls" unique_id=1016713416]
+position = Vector2(721, 846)
+shape = SubResource("RectangleShape2D_hall_v_lower")
+
+[node name="RightHallUpper" type="CollisionShape2D" parent="Walls" unique_id=240834518]
+position = Vector2(976, 245)
+shape = SubResource("RectangleShape2D_hall_r_upper")
+
+[node name="RightHallMiddle" type="CollisionShape2D" parent="Walls" unique_id=268193552]
+position = Vector2(976.5, 570)
+shape = SubResource("RectangleShape2D_hall_r_mid")
+
+[node name="RightHallLower" type="CollisionShape2D" parent="Walls" unique_id=1867726163]
+position = Vector2(977.5, 846)
+shape = SubResource("RectangleShape2D_hall_r_lower")
+
+[node name="RoomZones" type="Node2D" parent="." unique_id=600767973]
+
+[node name="KamarTidurZone" type="Area2D" parent="RoomZones" unique_id=1596039711]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomZones/KamarTidurZone" unique_id=904047448]
+position = Vector2(380, 303)
+shape = SubResource("RectangleShape2D_zone_kamar_tidur")
+
+[node name="RuangTamuZone" type="Area2D" parent="RoomZones" unique_id=1899940290]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomZones/RuangTamuZone" unique_id=1918600172]
+position = Vector2(1294.5, 303)
+shape = SubResource("RectangleShape2D_zone_ruang_tamu")
+
+[node name="DapurZone" type="Area2D" parent="RoomZones" unique_id=1237193599]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomZones/DapurZone" unique_id=2045978434]
+position = Vector2(380, 748)
+shape = SubResource("RectangleShape2D_zone_dapur")
+
+[node name="KamarMandiZone" type="Area2D" parent="RoomZones" unique_id=549288215]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomZones/KamarMandiZone" unique_id=240505717]
+position = Vector2(1294.5, 748)
+shape = SubResource("RectangleShape2D_zone_kamar_mandi")
+
+[node name="YSortContainer" type="Node2D" parent="." unique_id=1875999487]
+y_sort_enabled = true
+
+[node name="Mahira" parent="YSortContainer" unique_id=1256424017 instance=ExtResource("3_mahira")]
+position = Vector2(840, 98)
+scale = Vector2(0.36, 0.36)
+
+[node name="Bed" parent="YSortContainer" unique_id=1841557566 instance=ExtResource("4_prop")]
+position = Vector2(135, 181)
+word_id = "bed"
+sprite_scale = Vector2(0.35, 0.35)
+
+[node name="Pillow" parent="YSortContainer" unique_id=237965460 instance=ExtResource("4_prop")]
+position = Vector2(234, 132)
+word_id = "pillow"
+sprite_scale = Vector2(0.2, 0.2)
+
+[node name="Bookshelf" parent="YSortContainer" unique_id=126478884 instance=ExtResource("4_prop")]
+position = Vector2(629, 129)
+word_id = "bookshelf"
+sprite_scale = Vector2(0.3, 0.3)
+
+[node name="ToyBox" parent="YSortContainer" unique_id=1549243358 instance=ExtResource("4_prop")]
+position = Vector2(124, 394)
+word_id = "toy_box"
+sprite_scale = Vector2(0.28, 0.28)
+
+[node name="Clock" parent="YSortContainer" unique_id=1511630993 instance=ExtResource("4_prop")]
+position = Vector2(1073, 37)
+word_id = "clock"
+sprite_scale = Vector2(0.2, 0.2)
+has_collision = false
+interaction_offset_y = 95.0
+
+[node name="Sofa" parent="YSortContainer" unique_id=152156887 instance=ExtResource("4_prop")]
+position = Vector2(1313, 154)
+word_id = "sofa"
+sprite_scale = Vector2(0.4, 0.4)
+
+[node name="Table" parent="YSortContainer" unique_id=1922660543 instance=ExtResource("4_prop")]
+position = Vector2(1307, 240)
+word_id = "table"
+sprite_scale = Vector2(0.3, 0.3)
+
+[node name="Television" parent="YSortContainer" unique_id=539717011 instance=ExtResource("4_prop")]
+position = Vector2(1523, 254)
+word_id = "television"
+sprite_scale = Vector2(0.34, 0.34)
+
+[node name="Refrigerator" parent="YSortContainer" unique_id=328405143 instance=ExtResource("4_prop")]
+position = Vector2(614, 587)
+word_id = "refrigerator"
+sprite_scale = Vector2(0.38, 0.38)
+
+[node name="DiningTable" parent="YSortContainer" unique_id=778346293 instance=ExtResource("4_prop")]
+position = Vector2(315, 745)
+word_id = "dining_table"
+sprite_scale = Vector2(0.38, 0.38)
+
+[node name="Sink" parent="YSortContainer" unique_id=2091846571 instance=ExtResource("4_prop")]
+position = Vector2(1135, 549)
+word_id = "sink"
+sprite_scale = Vector2(0.28, 0.28)
+
+[node name="Bathtub" parent="YSortContainer" unique_id=809966550 instance=ExtResource("4_prop")]
+position = Vector2(1509, 828)
+word_id = "bathtub"
+sprite_scale = Vector2(0.4, 0.4)
+
+[node name="GameHUD" parent="." instance=ExtResource("5_hud")]

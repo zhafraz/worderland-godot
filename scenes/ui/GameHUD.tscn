@@ -1,0 +1,539 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://assets/ui/worderland_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/icons/bintang_1.png" id="3_star"]
+[ext_resource type="Texture2D" path="res://assets/icons/ikon_buku.png" id="4_book"]
+[ext_resource type="Texture2D" path="res://assets/icons/speaker_on.png" id="5_speaker"]
+[ext_resource type="Texture2D" path="res://assets/icons/setting.png" id="6_setting"]
+[ext_resource type="Texture2D" path="res://assets/icons/tombol_arah.png" id="7_dpad"]
+[ext_resource type="Texture2D" path="res://assets/icons/silang.png" id="9_close"]
+[ext_resource type="PackedScene" path="res://scenes/ui/IntroPopup.tscn" id="10_intro"]
+[ext_resource type="PackedScene" path="res://scenes/ui/QuizPopup.tscn" id="11_quiz"]
+[ext_resource type="PackedScene" path="res://scenes/ui/WordCollectionPopup.tscn" id="12_collection"]
+[ext_resource type="PackedScene" path="res://scenes/ui/VictoryPopup.tscn" id="13_victory"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cream_pill"]
+bg_color = Color(1, 0.984314, 0.941176, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.25, 0.16, 0.14, 0.22)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrong_pill"]
+bg_color = Color(0.996078, 0.886275, 0.886275, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.25, 0.16, 0.14, 0.22)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_room_pill"]
+bg_color = Color(0.992157, 0.901961, 0.588235, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.25, 0.16, 0.14, 0.22)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_round_btn"]
+bg_color = Color(1, 0.984314, 0.941176, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.25, 0.16, 0.14, 0.22)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dpad"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpad_pressed"]
+bg_color = Color(1, 0.94, 0.8, 0.25)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hint_bar"]
+bg_color = Color(1, 0.984314, 0.941176, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[node name="GameHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="HUDRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="TopLeftBar" type="HBoxContainer" parent="HUDRoot"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 560.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreBadge" type="PanelContainer" parent="HUDRoot/TopLeftBar"]
+custom_minimum_size = Vector2(124, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cream_pill")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUDRoot/TopLeftBar/ScoreBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUDRoot/TopLeftBar/ScoreBadge/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="StarBox" type="Control" parent="HUDRoot/TopLeftBar/ScoreBadge/MarginContainer/HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="StarIcon" type="TextureRect" parent="HUDRoot/TopLeftBar/ScoreBadge/MarginContainer/HBoxContainer/StarBox"]
+layout_mode = 0
+offset_left = -22.0
+offset_top = -22.0
+offset_right = 52.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = ExtResource("3_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="HUDRoot/TopLeftBar/ScoreBadge/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 20
+text = "0 / 12"
+
+[node name="WrongBadge" type="PanelContainer" parent="HUDRoot/TopLeftBar"]
+custom_minimum_size = Vector2(126, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wrong_pill")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUDRoot/TopLeftBar/WrongBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUDRoot/TopLeftBar/WrongBadge/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="WrongIconBox" type="Control" parent="HUDRoot/TopLeftBar/WrongBadge/MarginContainer/HBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="WrongIcon" type="TextureRect" parent="HUDRoot/TopLeftBar/WrongBadge/MarginContainer/HBoxContainer/WrongIconBox"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 34.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("9_close")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WrongLabel" type="Label" parent="HUDRoot/TopLeftBar/WrongBadge/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 19
+text = "Salah: 0"
+
+[node name="BtnKamusku" type="Button" parent="HUDRoot/TopLeftBar"]
+custom_minimum_size = Vector2(154, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelPinkButton"
+theme_override_font_sizes/font_size = 18
+text = "KAMUSKU"
+icon = ExtResource("4_book")
+expand_icon = true
+
+[node name="TopRightBar" type="HBoxContainer" parent="HUDRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 68.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="RoomBadge" type="PanelContainer" parent="HUDRoot/TopRightBar"]
+custom_minimum_size = Vector2(170, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_room_pill")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUDRoot/TopRightBar/RoomBadge"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 4
+
+[node name="RoomLabel" type="Label" parent="HUDRoot/TopRightBar/RoomBadge/MarginContainer"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 19
+text = "Kamar Tidur"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnAudio" type="Button" parent="HUDRoot/TopRightBar"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_round_btn")
+
+[node name="AudioIcon" type="TextureRect" parent="HUDRoot/TopRightBar/BtnAudio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_speaker")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnSettings" type="Button" parent="HUDRoot/TopRightBar"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_round_btn")
+
+[node name="SettingIcon" type="TextureRect" parent="HUDRoot/TopRightBar/BtnSettings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_setting")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DPadContainer" type="Control" parent="HUDRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -178.0
+offset_right = 178.0
+offset_bottom = -22.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnUp" type="Button" parent="HUDRoot/DPadContainer"]
+clip_contents = true
+layout_mode = 0
+offset_left = 53.0
+offset_right = 103.0
+offset_bottom = 50.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dpad_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dpad")
+
+[node name="Icon" type="TextureRect" parent="HUDRoot/DPadContainer/BtnUp"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 85.0
+offset_bottom = 85.0
+mouse_filter = 2
+texture = ExtResource("7_dpad")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnDown" type="Button" parent="HUDRoot/DPadContainer"]
+clip_contents = true
+layout_mode = 0
+offset_left = 53.0
+offset_top = 106.0
+offset_right = 103.0
+offset_bottom = 156.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dpad_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dpad")
+
+[node name="Icon" type="TextureRect" parent="HUDRoot/DPadContainer/BtnDown"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 85.0
+offset_bottom = 85.0
+rotation = 3.14159
+pivot_offset = Vector2(60, 60)
+mouse_filter = 2
+texture = ExtResource("7_dpad")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnLeft" type="Button" parent="HUDRoot/DPadContainer"]
+clip_contents = true
+layout_mode = 0
+offset_top = 53.0
+offset_right = 50.0
+offset_bottom = 103.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dpad_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dpad")
+
+[node name="Icon" type="TextureRect" parent="HUDRoot/DPadContainer/BtnLeft"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 85.0
+offset_bottom = 85.0
+rotation = -1.5708
+pivot_offset = Vector2(60, 60)
+mouse_filter = 2
+texture = ExtResource("7_dpad")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnRight" type="Button" parent="HUDRoot/DPadContainer"]
+clip_contents = true
+layout_mode = 0
+offset_left = 106.0
+offset_top = 53.0
+offset_right = 156.0
+offset_bottom = 103.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dpad_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dpad")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dpad")
+
+[node name="Icon" type="TextureRect" parent="HUDRoot/DPadContainer/BtnRight"]
+layout_mode = 0
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 85.0
+offset_bottom = 85.0
+rotation = 1.5708
+pivot_offset = Vector2(60, 60)
+mouse_filter = 2
+texture = ExtResource("7_dpad")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HintBar" type="PanelContainer" parent="HUDRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -48.0
+offset_right = 190.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hint_bar")
+
+[node name="HintLabel" type="Label" parent="HUDRoot/HintBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Tekan SPASI / Klik Benda untuk Belajar"
+horizontal_alignment = 1
+
+[node name="PausePopup" type="Control" parent="HUDRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="ColorRect" parent="HUDRoot/PausePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDRoot/PausePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HUDRoot/PausePopup/CenterContainer"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 24
+text = "Pengaturan"
+horizontal_alignment = 1
+
+[node name="BtnClose" type="TextureButton" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderRow"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnPauseMute" type="Button" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelYellowButton"
+theme_override_font_sizes/font_size = 15
+text = "Audio: Nyala"
+
+[node name="BtnResume" type="Button" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Lanjut Bermain"
+
+[node name="BtnRestart" type="Button" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelBlueButton"
+text = "Ulangi Permainan"
+
+[node name="BtnMainMenu" type="Button" parent="HUDRoot/PausePopup/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelPinkButton"
+text = "Menu Utama"
+
+[node name="IntroPopup" parent="HUDRoot" instance=ExtResource("10_intro")]
+visible = false
+layout_mode = 1
+
+[node name="QuizPopup" parent="HUDRoot" instance=ExtResource("11_quiz")]
+visible = false
+layout_mode = 1
+
+[node name="VictoryPopup" parent="HUDRoot" instance=ExtResource("13_victory")]
+visible = false
+layout_mode = 1
+
+[node name="WordCollectionPopup" parent="HUDRoot" instance=ExtResource("12_collection")]
+visible = false
+layout_mode = 1

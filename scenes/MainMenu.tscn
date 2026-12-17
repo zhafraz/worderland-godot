@@ -1,0 +1,342 @@
+[gd_scene format=3 uid="uid://b1h15wma7xog5"]
+
+[ext_resource type="Script" uid="uid://c0b5akb7ddegy" path="res://scripts/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bsgrbsu63x32m" path="res://assets/environment/main_menu_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://8sskxljom4lc" path="res://assets/ui/logo_worderland.png" id="3_logo"]
+[ext_resource type="Texture2D" uid="uid://cr2spi50h8yaa" path="res://assets/ui/menu_panel.png" id="4_panel"]
+[ext_resource type="Texture2D" uid="uid://biv8svtwd8320" path="res://assets/ui/btn_mulai.png" id="5_mulai"]
+[ext_resource type="Texture2D" uid="uid://ba0k60rs0pfqt" path="res://assets/ui/btn_ruangan.png" id="6_ruangan"]
+[ext_resource type="Texture2D" uid="uid://gr4mwn11j0at" path="res://assets/ui/btn_kamusku.png" id="7_kamusku"]
+[ext_resource type="Texture2D" uid="uid://cdsg5o833gsm7" path="res://assets/ui/btn_keluar.png" id="8_keluar"]
+[ext_resource type="Texture2D" uid="uid://br6sulxiypach" path="res://assets/ui/mahira_menu.png" id="9_mahira"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_round_btn"]
+bg_color = Color(1, 0.984314, 0.941176, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 27
+corner_radius_top_right = 27
+corner_radius_bottom_right = 27
+corner_radius_bottom_left = 27
+shadow_color = Color(0.360784, 0.239216, 0.211765, 0.22)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(1, 0.984314, 0.941176, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.25, 0.16, 0.14, 0.3)
+shadow_size = 8
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mute_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.992157, 0.901961, 0.588235, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_btn"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.721569, 0.901961, 0.788235, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.360784, 0.239216, 0.211765, 0.2)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_btn_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.807843, 0.941176, 0.858824, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control" unique_id=702683706]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=193861504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LogoWorderland" type="TextureRect" parent="." unique_id=181678229]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -395.0
+offset_top = 24.0
+offset_right = 395.0
+offset_bottom = 256.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MenuPanel" type="TextureRect" parent="." unique_id=637207700]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 266.0
+offset_right = 560.0
+offset_bottom = 696.0
+texture = ExtResource("4_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuPanel" unique_id=68235340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 42
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuPanel/MarginContainer" unique_id=2111681868]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BtnMulai" type="TextureButton" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=817899121]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_mulai")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRuangan" type="TextureButton" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=508411190]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_ruangan")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnKamusku" type="TextureButton" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=1771463819]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_kamusku")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnKeluar" type="TextureButton" parent="MenuPanel/MarginContainer/VBoxContainer" unique_id=1912132315]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_keluar")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MahiraMenu" type="TextureRect" parent="." unique_id=1605508456]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -450.0
+offset_right = -145.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("9_mahira")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopRightHUD" type="HBoxContainer" parent="." unique_id=1076782936]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -144.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 78.0
+grow_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="BtnAudio" type="Button" parent="TopRightHUD" unique_id=1104518547]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_round_btn")
+
+[node name="AudioIcon" type="Control" parent="TopRightHUD/BtnAudio" unique_id=460226419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnSettings" type="Button" parent="TopRightHUD" unique_id=756704929]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_round_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_round_btn")
+
+[node name="SettingsIcon" type="Control" parent="TopRightHUD/BtnSettings" unique_id=729750678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1668185652]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -38.0
+offset_right = 260.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_font_sizes/font_size = 15
+text = "YOKS IKI REKS"
+
+[node name="ModalOverlay" type="ColorRect" parent="." unique_id=705439576]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18, 0.12, 0.1, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="ModalOverlay" unique_id=1616878360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalPanel" type="PanelContainer" parent="ModalOverlay/CenterContainer" unique_id=879524754]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalOverlay/CenterContainer/ModalPanel" unique_id=1130956871]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer" unique_id=792857969]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ModalTitle" type="Label" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer/VBoxContainer" unique_id=1633990000]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_font_sizes/font_size = 24
+text = "Info"
+horizontal_alignment = 1
+
+[node name="ModalBody" type="Label" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer/VBoxContainer" unique_id=2043974348]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_font_sizes/font_size = 17
+text = "Pesan"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MuteRow" type="HBoxContainer" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer/VBoxContainer" unique_id=715607239]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="BtnModalMute" type="Button" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer/VBoxContainer/MuteRow" unique_id=1950370226]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_mute_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mute_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mute_btn")
+text = "Audio: Nyala"
+
+[node name="BtnModalClose" type="Button" parent="ModalOverlay/CenterContainer/ModalPanel/MarginContainer/VBoxContainer" unique_id=1444216655]
+custom_minimum_size = Vector2(140, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_modal_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_modal_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_modal_btn_hover")
+text = "Tutup"

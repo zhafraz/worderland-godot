@@ -1,0 +1,350 @@
+[gd_scene format=3 uid="uid://lqec3n12g03l"]
+
+[ext_resource type="Script" uid="uid://dfuj356bhy582" path="res://scripts/ui/quiz_popup.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dhks8xlauig6h" path="res://assets/ui/worderland_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" uid="uid://cujk2lr3mcs13" path="res://assets/fonts/Fredoka-Bold.ttf" id="3_fredoka"]
+[ext_resource type="Texture2D" uid="uid://dnmxkyo82bcjs" path="res://assets/icons/silang.png" id="4_close"]
+[ext_resource type="Texture2D" uid="uid://vowi80lb3i8e" path="res://assets/portraits/01_normal_sapaan.png" id="5_portrait"]
+[ext_resource type="Texture2D" uid="uid://oe5vk4df0lio" path="res://assets/icons/bintang_1.png" id="6_star1"]
+[ext_resource type="Texture2D" uid="uid://4esu3lboodcr" path="res://assets/icons/speaker_on.png" id="7_speaker"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_panel"]
+bg_color = Color(1, 0.984314, 0.941176, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.25, 0.16, 0.14, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speech"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 0.992157, 0.968627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reward_badge"]
+bg_color = Color(0.992157, 0.901961, 0.588235, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.360784, 0.239216, 0.211765, 0.2)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prop_card"]
+bg_color = Color(0.996078, 0.968627, 0.898039, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_audio_normal"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.878431, 0.94902, 0.996078, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.360784, 0.239216, 0.211765, 0.18)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_audio_hover"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.729412, 0.901961, 0.992157, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.360784, 0.239216, 0.211765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="QuizPopup" type="Control" unique_id=1809756243]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1365456644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1705610945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardRoot" type="Control" parent="CenterContainer" unique_id=5033298]
+custom_minimum_size = Vector2(740, 495)
+layout_mode = 2
+
+[node name="BackgroundPanel" type="Panel" parent="CenterContainer/CardRoot" unique_id=1903292348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_panel")
+
+[node name="ContentMargin" type="MarginContainer" parent="CenterContainer/CardRoot" unique_id=358727990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/CardRoot/ContentMargin" unique_id=1202539548]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer" unique_id=2081243683]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 24
+text = "Kamar Tidur • Kuis Kosa Kata"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterRow" type="HBoxContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer" unique_id=1246137971]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PortraitRect" type="TextureRect" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow" unique_id=1963929286]
+custom_minimum_size = Vector2(96, 108)
+layout_mode = 2
+texture = ExtResource("5_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FeedbackBubble" type="PanelContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow" unique_id=1605312795]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_speech")
+
+[node name="FeedbackLabel" type="Label" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/FeedbackBubble" unique_id=1241366319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Apa bahasa Inggris dari benda ini?"
+autowrap_mode = 2
+
+[node name="RewardBadge" type="PanelContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow" unique_id=764637928]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_reward_badge")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/RewardBadge" unique_id=2144306186]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/RewardBadge/MarginContainer" unique_id=548382406]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="StarWrap" type="Control" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/RewardBadge/MarginContainer/HBoxContainer" unique_id=1711644999]
+custom_minimum_size = Vector2(24, 24)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="StarIcon" type="TextureRect" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/RewardBadge/MarginContainer/HBoxContainer/StarWrap" unique_id=1300079651]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+texture = ExtResource("6_star1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlusOneLabel" type="Label" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/CharacterRow/RewardBadge/MarginContainer/HBoxContainer" unique_id=26990343]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.360784, 0.239216, 0.211765, 1)
+theme_override_fonts/font = ExtResource("3_fredoka")
+theme_override_font_sizes/font_size = 20
+text = "+1"
+
+[node name="ContentRow" type="HBoxContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer" unique_id=2122149658]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PropCard" type="PanelContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow" unique_id=264540417]
+custom_minimum_size = Vector2(276, 238)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prop_card")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/PropCard" unique_id=414558295]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/PropCard/MarginContainer" unique_id=142163626]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PropImage" type="TextureRect" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/PropCard/MarginContainer/VBoxContainer" unique_id=88971520]
+custom_minimum_size = Vector2(132, 120)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IndonesianLabel" type="Label" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/PropCard/MarginContainer/VBoxContainer" unique_id=897286650]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 22
+text = "Kasur"
+horizontal_alignment = 1
+
+[node name="BtnAudio" type="Button" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/PropCard/MarginContainer/VBoxContainer" unique_id=946119907]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/icon_max_width = 24
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_audio_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_audio_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_audio_hover")
+text = "Dengar Pengucapan"
+icon = ExtResource("7_speaker")
+expand_icon = true
+
+[node name="ChoicesColumn" type="VBoxContainer" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow" unique_id=631596576]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="BtnChoice0" type="Button" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/ChoicesColumn" unique_id=1129574155]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 20
+text = "Option 1"
+
+[node name="BtnChoice1" type="Button" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/ChoicesColumn" unique_id=107730486]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelYellowButton"
+theme_override_font_sizes/font_size = 20
+text = "Option 2"
+
+[node name="BtnChoice2" type="Button" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/ContentRow/ChoicesColumn" unique_id=1396192195]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PastelBlueButton"
+theme_override_font_sizes/font_size = 20
+text = "Option 3"
+
+[node name="FooterRow" type="Control" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer" unique_id=433714526]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="BtnContinue" type="Button" parent="CenterContainer/CardRoot/ContentMargin/VBoxContainer/FooterRow" unique_id=1521445758]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -27.0
+offset_right = 125.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 18
+text = "Lanjut Jelajah →"
+
+[node name="BtnClose" type="TextureButton" parent="CenterContainer/CardRoot" unique_id=824080424]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 5.0
+offset_bottom = 75.0
+grow_horizontal = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_close")
+ignore_texture_size = true
+stretch_mode = 5
